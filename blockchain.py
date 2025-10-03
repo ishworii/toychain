@@ -2,6 +2,7 @@ from block import Block
 class Blockchain:
     def __init__(self):
         self.chains = [self.create_genesis_block()]
+        self.difficulty = 6
 
     def create_genesis_block(self):
         return Block(0,["Genesis Block"],"0")
@@ -11,7 +12,7 @@ class Blockchain:
 
     def add_block(self,new_block):
         new_block.prev_hash = self.get_latest_block().hash
-        new_block.hash = new_block.calculate_hash()
+        new_block.mine_block(self.difficulty)
         self.chains.append(new_block)
 
     def validate_chain(self):
